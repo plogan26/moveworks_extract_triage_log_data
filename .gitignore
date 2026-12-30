@@ -1,0 +1,4 @@
+# Exported logs can contain ticket and employee data
+*.xlsx
+
+.DS_Store

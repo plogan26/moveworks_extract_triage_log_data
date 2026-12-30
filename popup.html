@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NTLT</title>
+<style>
+  body { width: 320px; margin: 0; padding: 14px; box-sizing: border-box; font: 13px/1.45 system-ui, sans-serif; color: #1f2933; background: #fff; }
+  h1 { font-size: 15px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: #52606d; }
+  label { display: block; }
+  label[for="terms"] { font-weight: 600; margin-bottom: 4px; }
+  textarea { width: 100%; box-sizing: border-box; height: 88px; padding: 7px; font: inherit; border: 1px solid #9aa5b1; border-radius: 5px; resize: vertical; }
+  .check { display: flex; gap: 7px; align-items: center; margin: 9px 0 13px; }
+  .check input { margin: 0; }
+  button { width: 100%; padding: 9px; font: inherit; font-weight: 600; color: #fff; background: #1d4ed8; border: 0; border-radius: 5px; cursor: pointer; }
+  button:hover { background: #1e40af; }
+  button:disabled { background: #9aa5b1; cursor: default; }
+  :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+  #message { margin: 10px 0 0; color: #b42318; }
+  #message:empty { display: none; }
+</style>
+</head>
+<body>
+  <h1>NTLT</h1>
+  <p>Open Setup → Organization Details → Audit Logs → Built-in Plugin Logs, set your filters, then start. Keep that tab open until the export finishes.</p>
+  <label for="terms">Assignment group top candidate search (optional)</label>
+  <textarea id="terms" placeholder="One value per line" spellcheck="false"></textarea>
+  <label class="check"><input type="checkbox" id="partial"> Partial match (name contains the text)</label>
+  <button id="start" type="button">Start export</button>
+  <p id="message" role="alert"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
