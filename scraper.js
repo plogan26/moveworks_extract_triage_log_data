@@ -96,15 +96,31 @@
     return '';
   }
 
+  // The assignment group Triage chose, in either of the two layouts Moveworks logs use:
+  //   assignment_group: { top_triage_candidate: { label: { external_name }, score } }
+  //   predictions: [{ meta: { model: { predicted_field } },
+  //                   result: { triage_label: { external_name }, triage_candidates: [{ label, score }] } }]
+  // In the second one triage_label is empty when Triage chose nothing, and it is not always the
+  // highest-scoring candidate. Its score is the best one listed for that group.
   function findCandidates(root) {
     const found = [];
+    const add = (candidate) => {
+      const name = candidate?.label?.external_name;
+      if (name !== undefined && name !== null && name !== '') found.push({ name: String(name), score: candidate.score ?? '' });
+    };
     const queue = [root];
     for (let i = 0; i < queue.length; i++) {
       const node = queue[i];
       if (!Array.isArray(node) && isObject(node.assignment_group)) {
-        const top = node.assignment_group.top_triage_candidate;
-        const name = top?.label?.external_name;
-        if (name !== undefined && name !== null && name !== '') found.push({ name: String(name), score: top.score ?? '' });
+        add(node.assignment_group.top_triage_candidate);
+      }
+      if (node.meta?.model?.predicted_field === 'assignment_group') {
+        const chosen = node.result?.triage_label;
+        const listed = Array.isArray(node.result?.triage_candidates) ? node.result.triage_candidates : [];
+        const scores = listed
+          .filter((c) => c?.label?.external_name === chosen?.external_name && typeof c.score === 'number')
+          .map((c) => c.score);
+        add({ label: chosen, score: scores.length ? Math.max(...scores) : '' });
       }
       for (const child of Object.values(node)) if (isObject(child)) queue.push(child);
     }

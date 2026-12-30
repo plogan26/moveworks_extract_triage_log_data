@@ -13,7 +13,7 @@ NTLT was created to help improve ticket triage accuracy. With the predictions fo
 - see which other values were considered
 - use what you find to refine your settings, then export again to compare
 
-The full prediction details are in the **Log Body** column. Searching for an assignment group also puts the top candidate and its score in their own columns (see [Output](#output)).
+The full prediction details are in the **Log Body** column. Searching for an assignment group also puts the group Triage chose and its score in their own columns (see [Output](#output)).
 
 ## Install
 
@@ -45,7 +45,9 @@ If Chrome asks whether the site may download multiple files, choose **Allow**. A
 | `Plugin_Logs_YYYYMMDD_HHMM.xlsx` | Every export | All logs in the range: timestamp, trace ID, ID (such as the ticket number) and log body |
 | `Plugin_Logs_Matches_YYYYMMDD_HHMM.xlsx` | Only when you enter search values | The matching logs, plus the assignment group, its score and the search value that matched |
 
-- The search looks only at the **top candidate** assignment group in each log. It does not filter the main file, which always contains every log.
+- The search looks only at the assignment group **Triage chose** for each ticket. Groups that were considered but not chosen do not match, and neither do tickets where Triage chose no group (for example, because no candidate scored high enough).
+- The group Triage chose is not always the one with the highest score. The Score column shows the best score listed for the chosen group.
+- The search does not filter the main file, which always contains every log.
 - Log bodies too long for one Excel cell continue in extra columns, such as "Log Body (cont. 2)".
 - If any logs could not be read, an **Errors** sheet lists them.
 
