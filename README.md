@@ -68,4 +68,4 @@ NTLT is an unofficial tool and is not affiliated with or endorsed by Moveworks.
 
 ## License
 
-[MIT](LICENSE). You are free to use, change and share NTLT. If you share it, or a substantial part of it, you must keep the copyright notice, which credits [plogan26](https://github.com/plogan26) and links to this repository.
+[MIT](LICENSE). You are free to use, change and share NTLT. If you share it, or a substantial part of it, you must keep the copyright notice, which credits Patrick Logan ([plogan26](https://github.com/plogan26)) and links to this repository.
