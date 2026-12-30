@@ -1,4 +1,4 @@
-# NTLT
+# NTLT (New Triage Log Tool)
 
 A Chrome extension that exports Moveworks **Built-in Plugin Logs** to Excel.
 
